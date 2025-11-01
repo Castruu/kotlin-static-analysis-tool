@@ -6,34 +6,34 @@ import vfcastro.data.Statement
 
 class ControlFlowGraphParser {
 
-    fun parse(entryStatement: Statement) = ControlFlowGraph(parseStatement(entryStatement))
+    fun parse(entryStatement: Statement) = ControlFlowGraph(parseStatement(entryStatement, Node.Quit))
 
-    private fun parseStatement(statement: Statement): Node {
+    private fun parseStatement(statement: Statement, next: Node): Node {
         return when (statement) {
-            is Statement.If -> parseIfStatement(statement)
-            is Statement.Block -> parseBlockStatement(statement)
-            is Statement.Assign -> parseAssignStatement(statement)
+            is Statement.If -> parseIfStatement(statement, next)
+            is Statement.Block -> parseBlockStatement(statement, next)
+            is Statement.Assign -> parseAssignStatement(statement, next)
             is Statement.Return -> parseReturnStatement(statement)
         }
     }
 
-    private fun parseIfStatement(ifStatement: Statement.If) =
+    private fun parseIfStatement(ifStatement: Statement.If, next: Node) =
         Node.Condition(
             cond = ifStatement.cond,
-            nextIfTrue = parseStatement(ifStatement.thenStatement),
+            nextIfTrue = parseStatement(ifStatement.thenStatement, next),
             nextIfFalse = if (ifStatement.elseStatement != null)
-                parseStatement(ifStatement.elseStatement)
-            else Node.Quit
+                parseStatement(ifStatement.elseStatement, next)
+            else next
         )
 
-    private fun parseBlockStatement(blockStatement: Statement.Block): Node {
-        for(statement in blockStatement.stmt) {
-
+    private fun parseBlockStatement(blockStatement: Statement.Block, next: Node): Node {
+        return blockStatement.stmt.toList().foldRight(next) { statement, nextNode ->
+            parseStatement(statement, nextNode)
         }
     }
 
-    private fun parseAssignStatement(assignStatement: Statement.Assign): Node {
-        return Node.Quit
+    private fun parseAssignStatement(assignStatement: Statement.Assign, next: Node): Node {
+        return Node.Assign(assignStatement.variable, assignStatement.value, next)
     }
 
     private fun parseReturnStatement(returnStatement: Statement.Return) = Node.Return(returnStatement.result)
