@@ -36,6 +36,11 @@ class ControlFlowGraphVisualizer(val cfg: ControlFlowGraph) {
                     processChild(next, next.nextIfFalse, "false")
                     "[label = \"if -> ${next.cond}\", shape=diamond]"
                 }
+                is Node.While -> {
+                    processChild(next, next.nextIfTrue, "true")
+                    processChild(next, next.next, "false")
+                    "[label = \"while -> ${next.cond}\", shape=diamond]"
+                }
                 is Node.Quit -> {
                     "[label = \"quit\", shape=box]"
                 }

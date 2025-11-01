@@ -9,4 +9,5 @@ sealed interface Statement {
         val elseStatement: Statement? = null
     ) : Statement
     class Return(val result: Expr) : Statement
+    class While(val cond: Expr, val body: Statement): Statement
 }

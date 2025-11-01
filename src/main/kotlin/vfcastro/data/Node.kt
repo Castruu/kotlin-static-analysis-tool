@@ -12,5 +12,10 @@ sealed interface Node {
         val nextIfTrue: Node,
         val nextIfFalse: Node
     ): Node
+    class While(
+        val cond: Expr,
+        var nextIfTrue: Node,
+        val next: Node,
+    ): Node
     object Quit : Node
 }
