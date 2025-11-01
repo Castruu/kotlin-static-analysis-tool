@@ -1,0 +1,29 @@
+digraph CFG {
+n0 -> n1
+n0 [label = "assign -> x = 0", shape=box]
+n1 -> n2
+n1 [label = "assign -> y = 10", shape=box]
+n2 -> n3 [label="true"]
+n2 -> n4 [label="false"]
+n2 [label = "if -> x < y", shape=diamond]
+n3 -> n5 [label="true"]
+n3 -> n6 [label="false"]
+n3 [label = "if -> x == 0", shape=diamond]
+n4 -> n7 [label="true"]
+n4 -> n8 [label="false"]
+n4 [label = "if -> y > 5", shape=diamond]
+n5 -> n9
+n5 [label = "assign -> x = 1", shape=box]
+n6 -> n10
+n6 [label = "assign -> x = x + 1", shape=box]
+n7 -> n11
+n7 [label = "assign -> y = 5", shape=box]
+n8 -> n12
+n8 [label = "assign -> x = y", shape=box]
+n9 -> n10
+n9 [label = "assign -> y = y - 1", shape=box]
+n10 -> n12
+n10 [label = "assign -> z = x + y", shape=box]
+n11 [label = "return -> y", shape=box]
+n12 [label = "return -> x + y", shape=box]
+}
