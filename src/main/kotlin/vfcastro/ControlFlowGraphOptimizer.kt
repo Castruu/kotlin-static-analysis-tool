@@ -13,7 +13,7 @@ class ControlFlowGraphOptimizer {
         fun optimize(cfg: ControlFlowGraph, optimizationLevel: Int = 3): ControlFlowGraph {
             var currentCfg = cfg
 
-            (0 until optimizationLevel).forEach { _ ->
+            repeat(optimizationLevel) {
                 val optimized = runOptimizationPass(currentCfg)
 
                 if (currentCfg == optimized) {
