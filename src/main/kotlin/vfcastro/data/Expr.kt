@@ -99,7 +99,7 @@ sealed interface Expr {
 
     data class Mod(override val left: Expr, override val right: Expr) : BinaryExpr {
         override fun toString() = "($left % $right)"
-        override fun compute(left: Int, right: Int) = left / right
+        override fun compute(left: Int, right: Int) = left % right
         override fun reconstruct(left: Expr, right: Expr) = Mod(left, right)
     }
 }
