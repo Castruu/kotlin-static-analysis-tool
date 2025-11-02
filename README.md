@@ -123,7 +123,7 @@ val optimized = ControlFlowGraphOptimizer.optimize(cfg)
 This will:
 - Propagate the constant `x = 0` through the graph
 - Fold `x * 2` into `0 * 2 = 0`
-- Simplify the return expression to `0 + y` = `y`
+- Simplify the return expression to `0 + y` (better simplification rules (e.g. `0 + x = x` definitions could generate only `y`)
 
 ### Visualizing with Graphviz
 
@@ -161,6 +161,7 @@ The `ControlFlowGraphOptimizer` implements a worklist-based dataflow analysis:
    - Constants replacing variables where values are known
    - Folded expressions (e.g., `2 + 3` becomes `5`)
    - Eliminated dead branches (e.g., `if (0)` always takes false branch)
+5. For more aggressive optimization, you can increase the `optimizationLevel` parameter
 
 #### Special Handling for While loops
 
