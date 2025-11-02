@@ -178,6 +178,10 @@ The test suite includes:
 - **Expression tests**: Check arithmetic evaluation correctness
 - **Visualizer tests**: Check if the graphviz string is generated correctly 
 
+#### Disclaimer
+The test suite was generated using `Claude Code`, it did prove to be very effective and tested a bunch of
+edge cases.
+
 ## Visualization Example
 
 The generated Graphviz output uses:
