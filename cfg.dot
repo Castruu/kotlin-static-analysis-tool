@@ -3,17 +3,19 @@ n0 -> n1
 n0 [label = "assign -> x = 0", shape=box]
 n1 -> n2
 n1 [label = "assign -> sum = 0", shape=box]
-n2 -> n3 [label="true"]
-n2 -> n4 [label="false"]
-n2 [label = "while -> x < 10", shape=diamond]
-n3 -> n5 [label="true"]
-n3 -> n6 [label="false"]
-n3 [label = "if -> x % 2 == 0", shape=diamond]
-n4 [label = "return -> sum", shape=box]
-n5 -> n7
-n5 [label = "assign -> sum = sum + x", shape=box]
-n6 -> n7
-n6 [label = "assign -> sum = sum + 1", shape=box]
-n7 -> n2
-n7 [label = "assign -> x = x + 1", shape=box]
+n2 -> n3
+n2 [label = "assign -> final = 10", shape=box]
+n3 -> n4 [label="true"]
+n3 -> n5 [label="false"]
+n3 [label = "while -> (x < 10)", shape=diamond]
+n4 -> n6 [label="true"]
+n4 -> n7 [label="false"]
+n4 [label = "if -> ((x % 2) == 0)", shape=diamond]
+n5 [label = "return -> sum", shape=box]
+n6 -> n8
+n6 [label = "assign -> sum = (sum + x)", shape=box]
+n7 -> n8
+n7 [label = "assign -> sum = (sum + 1)", shape=box]
+n8 -> n3
+n8 [label = "assign -> x = (x + 1)", shape=box]
 }
